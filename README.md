@@ -146,6 +146,102 @@ Important Security Event IDs:
 
 </details>
 
+<details>
+<summary><strong>Day 2 - Password Hacked</strong></summary>
+
+### Day 2 - Password Hacked
+
+**Story**  
+Unauthorised access was confirmed on **SleighTrack**, Wareville’s gift-tracking system. Multiple elf accounts were compromised because they used extremely weak passwords (e.g. `snowflake123`, `santa`, `wareville1`). McSkidy needs help understanding why these passwords failed and how to build stronger ones.
+
+---
+
+#### Learning Objectives
+- Understand what makes a password weak or strong
+- Build a strong password using best practices
+- Understand password managers and multi-factor authentication (MFA)
+
+---
+
+#### What Makes a Password Weak?
+
+Weak passwords are easy for an attacker to guess or crack. Common traits include:
+
+| Password Example | Why It Is Weak |
+|------------------|----------------|
+| `123456` | Simple numeric pattern; most common password globally |
+| `password` | Dictionary word |
+| `sarah1990` | Name + birth year (social engineering data) |
+| `qwerty` | Keyboard walk pattern |
+| `iloveyou` | Common phrase |
+| `Fluffy99` | Pet name + number |
+
+---
+
+#### Common Attack Methods
+
+| Attack Type | How It Works | What It Exploits |
+|-------------|--------------|------------------|
+| **Brute Force** | Tries every possible character combination | Short passwords with limited character variety |
+| **Dictionary Attack** | Tests lists of common words and leaked passwords | Dictionary words, common patterns |
+| **Credential Stuffing** | Reuses stolen username/password pairs on other sites | Password reuse |
+
+---
+
+#### Building a Strong Password
+
+A strong password is:
+1. **Long**
+2. **Unpredictable / random**
+3. **Unique** (used only once)
+
+**Improvement example:**
+- Weak: `dragon`
+- Longer: `dragoncastlefirewing`
+- Unpredictable: `marble trumpet cactus railway`
+- Final strong version: `m4rbl3-Trump3t-c4ctu5-r4i1W4y@#!`
+
+**Most important factor:** Length
+
+---
+
+#### Password Managers
+
+A password manager:
+- Generates unique, random passwords for every account
+- Stores them securely
+- Requires you to remember only one **Master Password**
+
+Examples: 1Password (cloud), KeePass (offline)
+
+---
+
+#### Multi-Factor Authentication (MFA)
+
+MFA requires two or more factors:
+- **Something you know** → password / PIN
+- **Something you have** → phone, authenticator app, hardware key
+- **Something you are** → fingerprint, face
+
+Even if a password is stolen (e.g. via phishing), the attacker still needs the second factor.
+
+---
+
+#### Lab Flags (PassSec Game)
+
+| Challenge | Flag |
+|-----------|------|
+| The Break-In | `THM{Ch3ckl1st_B34ts_H4ck3rs}` |
+| The Stalker's Notebook | `THM{Y0ur_P0st5_4r3_Clu35}` |
+| The Spare Key | `THM{MFA_St0ps_Br34ch3s}` |
+
+---
+
+**End of Day 2**
+
+</details>
+
+
 
 
 
