@@ -242,6 +242,93 @@ Even if a password is stolen (e.g. via phishing), the attacker still needs the s
 </details>
 
 
+<details>
+<summary><strong>Day 3 - Gone Phishing</strong></summary>
+
+### Day 3 - Gone Phishing
+
+**Story**  
+McSkidy wakes up to find Wareville completely empty. Every resident received (and believed) an email offering a fully paid December off. The email was a phishing attack. McSkidy was the only one who didn’t fall for it.
+
+---
+
+#### Learning Objectives
+- Understand what phishing is and why it works
+- Recognize the psychological levers used in phishing
+- Identify common red flags in suspicious emails
+- Practice analyzing real phishing emails
+
+---
+
+#### What is Phishing?
+
+Phishing is a form of **social engineering**.  
+It does not break into systems — it tricks **people** into taking an action (clicking a link, entering credentials, approving a payment, etc.).
+
+---
+
+#### Why Phishing Works (Psychological Levers)
+
+| Lever | How It Is Used |
+|-------|----------------|
+| **Authority** | Appears to come from your employer or a trusted organization |
+| **Tempting Offer** | Promises something desirable (e.g. free holiday) |
+| **Urgency** | Creates time pressure so you act without thinking |
+
+Modern phishing is often highly personalized thanks to AI, making it harder to spot by scale or poor grammar.
+
+---
+
+#### Red Flags Checklist
+
+1. **Display Name vs Real Address**  
+   Always expand the sender to see the actual email address.
+
+2. **Lookalike Domains**  
+   Examples: `wareviIle.thm` (capital i instead of L), `wareville-hr.thm`, missing letters, etc.
+
+3. **Masked Links**  
+   The text of the link may not match the real destination.
+
+4. **Urgency / Pressure**  
+   “Act now or lose this offer.”
+
+5. **Generic Greetings**  
+   “Dear Customer” instead of your actual name.
+
+**Note:** Perfect grammar no longer means an email is safe (AI can write clean messages).
+
+---
+
+#### How to Check a Link Safely
+
+- **Desktop:** Hover over the link and look at the real URL in the bottom of the browser.
+- **Mobile:** Long-press the link to preview the destination.
+- When in doubt, confirm the request through a **second channel** (call a known-good number, message a colleague directly, etc.).
+
+---
+
+#### Lab Flag
+
+| Question | Answer |
+|----------|--------|
+| Flag from the Wareville inbox | `THM{wareville_mcskidy_last_line_of_defense}` |
+
+---
+
+**Key Takeaway**  
+Always verify:
+1. The source (real sender address)
+2. The destination (real link)
+3. The request (does this make sense?)
+
+If anything fails the check → don’t click, report it, and confirm through a trusted second channel.
+
+---
+
+**End of Day 3**
+
+</details>
 
 
 
