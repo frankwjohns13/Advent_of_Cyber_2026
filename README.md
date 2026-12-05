@@ -331,5 +331,76 @@ If anything fails the check → don’t click, report it, and confirm through a 
 </details>
 
 
+<details>
+<summary><strong>Day 4 - /home Alone</strong></summary>
+
+### Day 4 - /home Alone
+
+**Story**  
+McSkidy is inventorying the Wareville Data Centre and discovers an old forgotten test machine that has been running unattended for over a year. She logs in and investigates.
+
+---
+
+#### Learning Objectives
+- Navigate a Linux file system
+- Read file contents from the terminal
+- Check basic system information
+- Investigate a running service
+
+---
+
+#### Essential Linux Commands
+
+| Command | Purpose | Example |
+|---------|---------|---------|
+| `pwd` | Print working directory | `pwd` |
+| `ls` | List directory contents | `ls -la` |
+| `cd` | Change directory | `cd /var/www` |
+| `cat` | Display file contents | `cat notes.txt` |
+| `whoami` | Show current user | `whoami` |
+| `hostname` | Show machine name | `hostname` |
+| `uptime -p` | Show how long the system has been running | `uptime -p` |
+| `lsb_release -a` | Show Linux distribution info | `lsb_release -a` |
+| `free -h` | Show memory usage (human-readable) | `free -h` |
+| `df -h` | Show disk usage (human-readable) | `df -h` |
+| `systemctl status` | Show overall system status | `systemctl status` |
+| `systemctl status <service>` | Check a specific service | `systemctl status apache2` |
+
+**Useful flags:**
+- `-l` → long/detailed listing
+- `-a` → show hidden files
+- `-h` → human-readable sizes
+- `-p` → pretty format (for uptime)
+
+---
+
+#### Key Findings from the Lab
+
+- User: `mcskidy`
+- Hostname: `ECTO1-WEB`
+- Uptime: Over 397 days
+- OS: Ubuntu 24.04.4 LTS
+- Running service: **Apache2** (web server)
+- Interesting directory: `/var/www/ecto1`
+- Notable files:
+  - `notes.txt` (old project notes)
+  - `call-ecto1.sh` (script containing the secret)
+  - `quotes.txt` (Star Wars quotes)
+  - `index.html`
+
+---
+
+#### Flag
+
+| Question | Answer |
+|----------|--------|
+| Secret revealed in the script file | `THM{m3rry_chr1stm4s_mcsk1dy}` |
+
+---
+
+**End of Day 4**
+
+</details>
+
 
 
