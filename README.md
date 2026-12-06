@@ -403,4 +403,81 @@ McSkidy is inventorying the Wareville Data Centre and discovers an old forgotten
 </details>
 
 
+<details>
+<summary><strong>Day 5 - Open House</strong></summary>
+
+### Day 5 - Open House
+
+**Story**  
+The phishing emails that emptied Wareville were highly personalized. McSkidy realizes the attackers didn’t need to break into anything — the town simply published the information themselves. She investigates using Open Source Intelligence (OSINT).
+
+---
+
+#### Learning Objectives
+- Understand what OSINT is and why attackers start there
+- Find pages a website did not intend you to visit
+- Read hidden details stored inside a file (metadata)
+- Follow a username to the person behind it
+
+---
+
+#### What is OSINT?
+
+**OSINT (Open Source Intelligence)** is information that is publicly available and free for anyone to access.  
+
+Examples:
+- Staff pages
+- Public social media profiles
+- Documents published online
+- `robots.txt` files
+
+No hacking or unauthorized access is required.
+
+---
+
+#### Key Techniques Used
+
+**1. Staff / Team Pages**
+- Often list names, job titles, and email formats
+- Extremely useful for crafting targeted phishing emails
+
+**2. robots.txt**
+- A public file that tells search engines which pages not to index
+- Does **not** actually block access
+- Common place to find unlinked / “hidden” directories
+
+**3. File Metadata**
+- Documents (especially PDFs) often contain hidden information such as:
+  - Author / username
+  - Creation date
+  - Software used
+- Tool used: `exiftool`
+
+**Example command:**
+```bash
+exiftool Downloads/WarevilleGazetteAnnualReport2025.pdf
+```
+**4. Username Reuse**
+- People often reuse the same username across multiple sites
+- Finding one username can lead to social media profiles, bios, and more personal information
+
+---
+
+#### Lab Answers
+
+| Question                                           | Answer          |
+| -------------------------------------------------- | --------------- |
+| File that tells search engines which pages to skip | robots.txt      |
+| Username stored in the report’s metadata           | jfrostwood      |
+| Staff member that username belongs to              | Jamie Frostwood |
+
+---
+
+#### Key TakeawayMost of the information used in the phishing campaign was publicly available.
+
+The best defense against this type of OSINT gathering is being careful about what is published online and stripping metadata from files before sharing them.
+
+---
+
+**End of Day 5**
 
