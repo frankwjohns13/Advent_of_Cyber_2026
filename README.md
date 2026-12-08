@@ -481,3 +481,158 @@ The best defense against this type of OSINT gathering is being careful about wha
 
 **End of Day 5**
 
+</details>
+
+
+<details>
+<summary><strong>Day 6 - hLLM Alone</strong></summary>
+
+### Day 6 - hLLM Alone
+
+**Story**  
+McSkidy believes the highly personalized phishing emails that emptied Wareville were not written by a human. The volume and precision suggest a Large Language Model (LLM) was used. She investigates how LLMs work and how they can be used in security.
+
+---
+
+#### Learning Objectives
+- Explain how a large language model generates text
+- Define next-token prediction
+- Use an LLM for security research and email analysis
+
+---
+
+#### How LLMs Work
+
+**Next-Token Prediction**  
+An LLM generates text one token at a time.  
+
+A token is roughly one word (though some words may be split).  
+The model reads everything written so far and predicts the most probable next token, then repeats the process.
+
+**Transformer Architecture**  
+Modern LLMs are built on the **transformer** architecture.  
+Unlike older models that read text sequentially, a transformer looks at the entire input at once and considers relationships between all words simultaneously. This helps keep long outputs coherent.
+
+**Hallucination**  
+Because the model predicts likely text rather than looking up facts, it can generate information that sounds correct but is actually wrong (made-up phone numbers, policies, statistics, etc.).
+
+---
+
+#### Using LLMs in Security
+
+**1. Phishing Email Analysis**  
+LLMs can quickly analyze emails and highlight red flags such as:
+- Sender mismatches
+- Suspicious links
+- Urgency / reward tactics
+- Typosquatting
+
+**2. Security Research**  
+LLMs are useful for:
+- Understanding unfamiliar systems
+- Summarizing topics
+- Identifying critical services and potential attack paths
+
+**Best practice:** Use multi-stage prompting (ask broad questions first, then dig deeper) so you can better guide the model and spot hallucinations.
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| What does an LLM predict at each step? | Next Token |
+| What is it called when an LLM produces something that sounds correct but is wrong? | Hallucination |
+| Phrase ELF ends its explanation with | one token at a time |
+| Suspicious URL highlighted by AIDE | `https://tbfc-holiday-2026.thm/confirm` |
+| Attack used to make the sender look trusted | typosquatting |
+| Flag after securing the lighthouse sensor | `THM{lighthouse_secured!}` |
+
+---
+
+**Key Takeaway**  
+LLMs are powerful tools for both attackers (crafting personalized phishing at scale) and defenders (analyzing emails and researching threats). Always treat their output critically and verify important information.
+
+---
+
+**End of Day 6**
+
+</details>
+
+
+<details>
+<summary><strong>Day 7 - Home (Page) Alone</strong></summary>
+
+### Day 7 - Home (Page) Alone
+
+**Story**  
+McSkidy investigates the suspicious URL from the phishing email (`https://tbfc-holiday-2026.thm/confirm`). By examining how the website works, she aims to uncover more about the attackers behind the campaign (the GET Bandits).
+
+---
+
+#### Learning Objectives
+- Learn the building blocks of a web page: HTML, CSS, and JavaScript
+- Explore how the World Wide Web works behind the scenes
+- Investigate a malicious URL
+
+---
+
+#### Building Blocks of a Web Page
+
+| Language | Purpose |
+|----------|---------|
+| **HTML** | Defines the **structure** of the page (headings, paragraphs, images, buttons, forms) |
+| **CSS** | Controls the **style** (colors, fonts, layout, backgrounds) |
+| **JavaScript** | Adds **interactivity** and dynamic behavior (animations, form handling, etc.) |
+
+**Simple HTML structure:**
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page Title</title>
+  </head>
+  <body>
+    <!-- Visible content goes here -->
+  </body>
+</html>
+```
+
+---
+
+#### How the Web Works (Behind the Scenes)
+
+1. You enter or click a URL
+2. DNS resolves the domain name to an IP address
+3. The browser connects to that IP
+4. The browser sends an HTTP request for the page
+5. The server responds with HTML, CSS, and JavaScript
+6. The browser renders the page
+
+**HTTPS is the encrypted version of HTTP.**
+
+---
+
+#### Important HTTP Concepts
+
+**Request Methods**
+
+| Question | Answer |
+| --- | --- |
+| Language that defines page structure using tags | HTML |
+| Background color hex value in the demo site | #fdf6e3 |
+| Language used for animation and interactivity | JavaScript |
+| IP address of tbfc-holiday-2026.thm | 10.10.87.42 |
+| User-Agent header | Mozilla/5.0 |
+| Status code returned by the server | 200 |
+
+---
+
+**End of Day 7**
+
+</details>
+
+
+
+
+
