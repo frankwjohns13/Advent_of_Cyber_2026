@@ -632,6 +632,99 @@ McSkidy investigates the suspicious URL from the phishing email (`https://tbfc-h
 
 </details>
 
+<details>
+<summary><strong>Day 8 - Behind Every Door</strong></summary>
+
+### Day 8 - Behind Every Door
+
+**Story**  
+McSkidy believes the GET Bandits’ next target is the Wareville Gazette website. She investigates the site to find any hidden pages or files before the attackers do.
+
+---
+
+#### Learning Objectives
+- Explain what a “hidden” web page or folder actually is
+- Understand directory brute-forcing
+- Use Gobuster to discover hidden pages
+- Find an exposed configuration file and use it to access an admin panel
+
+---
+
+#### What is a Hidden Page?
+
+Websites are organized like folders on a computer.  
+Some folders/pages are linked from the homepage, while others are not.
+
+A page that is **not linked** is not truly hidden — if you know (or guess) the URL, you can still access it.
+
+Common examples of “hidden” items:
+- `/admin`
+- `/login`
+- `/backup`
+- Configuration files (e.g. `.env`)
+
+---
+
+#### Directory Brute-Forcing
+
+**Directory brute-forcing** is the process of automatically trying many possible folder and file names to discover ones that exist but are not publicly linked.
+
+**Two approaches:**
+| Type | Description |
+|------|-------------|
+| **Dictionary attack** | Tries a list of common names (faster and more common) |
+| **Pure brute-force** | Tries every possible combination (much slower) |
+
+Most tools (including Gobuster) use a dictionary attack with a wordlist.
+
+---
+
+#### Using Gobuster
+
+**Basic command to find directories:**
+```bash
+gobuster dir -u http://TARGET_IP -w /usr/share/wordlists/dirb/common.txt
+```
+
+**Command to also look for .env files:**  
+```Bash
+gobuster dir -u http://TARGET_IP -w /usr/share/wordlists/dirb/common.txt -x env
+```
+
+**Useful status codes:**  
+| Code | Meaning |
+| --- | --- |
+| 200 | Found and accessible |
+| 301 | Found (redirects) |
+| 403 | Found but access is forbidden |
+| 404 | Not found |
+
+---
+
+#### Lab Findings
+
+| Item | Result |
+| --- | --- |
+| Hidden admin panel | /admin |
+| Exposed config file | /config.env |
+| Admin password | Gazette2026! |
+| Flag | THM{WEBSITE_HACKED001} |
+
+---
+
+#### How to Defend Against This
+
+- Never rely on a page being “hidden” as protection
+- Always put authentication in front of sensitive areas
+- Remove unused configuration and backup files
+- Monitor for rapid sequential requests (signs of directory scanning)
+
+---
+
+**End of Day 8**
+
+</details>
+
 
 
 
