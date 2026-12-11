@@ -726,6 +726,91 @@ gobuster dir -u http://TARGET_IP -w /usr/share/wordlists/dirb/common.txt -x env
 </details>
 
 
+<details>
+<summary><strong>Day 9 - Next Door Neighbor</strong></summary>
+
+### Day 9 - Next Door Neighbor
+
+**Story**  
+McSkidy investigates the Wareville Gazette subscriber portal. Thousands of residents have accounts containing personal and payment information. She logs in with her own credentials and tests the first thing the GET Bandits would try.
+
+---
+
+#### Learning Objectives
+- Understand what an IDOR is and why it happens
+- Spot a number in a web address that can be changed
+- Access another user’s private data by modifying it
+- Understand why simply hiding the number does not fix the issue
+
+---
+
+#### What is an IDOR?
+
+**IDOR** stands for **Insecure Direct Object Reference**.
+
+Websites often store data in numbered “slots” and put that number directly into the URL so the server knows which record to fetch.
+
+**Example:**  
+`http://MACHINE_IP/account.php?user_id=54`
+
+
+It becomes an IDOR when the application fetches **whatever number you request** without checking whether that data actually belongs to the logged-in user.
+
+---
+
+#### Authentication vs Authorisation
+
+| Check | Question it answers |
+|-------|---------------------|
+| **Authentication** | Who are you? (answered by logging in) |
+| **Authorisation** | Are you allowed to access *this specific* resource? |
+
+The Gazette portal performed authentication but skipped the authorisation check. Being logged in was treated as permission to view *any* account.
+
+---
+
+#### How the Attack Works
+
+1. Log in normally.
+2. Observe the `user_id` parameter in the URL.
+3. Change the number and press Enter.
+4. The server returns another user’s private data.
+
+Trying sequential numbers (1, 2, 3…) is called **enumeration**. An attacker can automate this to extract large amounts of data quickly.
+
+---
+
+#### Why Hiding the Number Doesn’t Fix It
+
+| Attempted Fix | Why it fails |
+|---------------|--------------|
+| **Encoding** (e.g. Base64) | Easily reversible (`NTQ=` → 54) |
+| **Random long IDs** | Harder to guess, but still vulnerable if a valid ID is obtained another way |
+
+**Real fix:**  
+The server must verify, on every request, that the requested resource belongs to the currently authenticated user. This check must happen server-side.
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| Parameter that controls which account is shown | `user_id` |
+| Flag in the head of security’s account notes | `THM{n3v3r_ch3ck3d_th3_t1ck3t}` |
+
+---
+
+**Key Takeaway**  
+Just because a user is logged in does not mean they should be able to access every record. Always enforce proper authorisation checks on the server.
+
+---
+
+**End of Day 9**
+
+</details>
+
+
 
 
 
