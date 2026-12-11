@@ -811,6 +811,99 @@ Just because a user is logged in does not mean they should be able to access eve
 </details>
 
 
+<details>
+<summary><strong>Day 10 - Let Myself In</strong></summary>
+
+### Day 10 - Let Myself In
+
+**Story**  
+McSkidy detects the GET Bandits targeting the Bank of Wareville Admin Portal. They used an **authentication bypass** to get past the login page without a valid password and left files behind. McSkidy decides to use the same technique to recover the Bandits’ operation files.
+
+---
+
+#### Learning Objectives
+- Understand what an authentication bypass is
+- Understand SQL injection and why it is dangerous
+- Bypass a login using a basic SQL injection payload
+- Learn how parameterised queries prevent SQL injection
+
+---
+
+#### Authentication Bypass
+
+An **authentication bypass** is any technique that lets an attacker get past a login page without valid credentials.
+
+Common methods include:
+- Default or weak credentials
+- Logic flaws
+- Session / token manipulation
+- **SQL injection** (focus of this room)
+
+---
+
+#### What is SQL Injection?
+
+Web applications often build SQL queries by inserting user input directly into the query string.
+
+**Normal login query:**
+```sql
+SELECT * FROM users WHERE username = 'mcskidy' AND password = 'letmein';
+```
+
+If the application does not properly sanitise input, an attacker can inject SQL code that changes the logic of the query.
+
+**Classic bypass payload:**  
+```sql
+' OR 1=1 --
+```
+
+**How it works:**  
+| Piece | Effect |
+| --- | --- |
+| ' | Closes the username string early |
+| OR 1=1 | Creates a condition that is always true (tautology) |
+| -- | Starts a SQL comment, which ignores the rest of the query (including the password check) |
+
+The resulting query becomes something like:
+
+```sql
+SELECT * FROM users WHERE username = '' OR 1=1 -- ' AND password = '';
+```
+
+Because 1=1 is always true, the database returns rows and the application treats the login as successful.
+
+---
+
+#### Defence: Parameterised Queries
+
+**Parameterised queries** (also called prepared statements) treat user input strictly as data, never as executable SQL code.
+
+Even if an attacker enters ' OR 1=1 --, it is stored as a literal string instead of being executed as part of the query.
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| Vulnerability that allows manipulation of SQL queries via user input | SQL Injection |
+| Flag on the admin dashboard | THM{SN34K3D_P45T_TH3_FR0NT_D00R} |
+| Defence that treats user input as data | Parameterized queries |
+| SQL sequence that ignores the rest of the line | Comment (--) |
+
+---
+
+#### Key Takeaway
+
+Never trust user input. Always use parameterised queries (or equivalent safe methods) when building database queries.
+
+---
+
+**End of Day 10**
+
+</details>
+
+
 
 
 
