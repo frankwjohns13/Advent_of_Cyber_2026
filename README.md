@@ -2,6 +2,9 @@
 TryHackMe Advent of Cyber 2026 Event
 
 
+<details> <!-- Main Line -->
+<summary><strong>Main Quest Line</strong></summary>
+
 <details>
 <summary><strong>Warmup - Snow Trail</strong></summary>
 
@@ -901,9 +904,92 @@ Never trust user input. Always use parameterised queries (or equivalent safe met
 
 **End of Day 10**
 
-</details>
+</details> <!-- End of Day 10 -->
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</details> <!-- End of Main Line -->
+
+
+
+
+<!--
+***************************************
+
+This Ends the Main Quest Line
+
+***************************************
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details> <!-- Side Quests -->
+<summary><strong>Side Quest Line</strong></summary>
+
+<details>
+<summary><strong>Side Quest 1</strong></summary>
+
+
+   
+</details> <!-- End Side Quest 1 -->
+
+
+
+</details> <!-- End Side Quests -->
 
