@@ -995,8 +995,107 @@ Treat LLMs as untrusted when handling sensitive information. Enforce security co
 </details> <!-- End of Day 11 -->
 
 
+<details>
+<summary><strong>Day 12 - Last Cookie Standing</strong></summary>
 
+### Day 12 - Last Cookie Standing
 
+**Story**  
+McSkidy notices that a single incident report in the Wareville Incident Review Portal has generated multiple valid investigation tokens. The GET Bandits exploited a timing flaw (a **race condition**) in the backend token-generation process.
+
+---
+
+#### Learning Objectives
+- Explain how race conditions occur
+- Identify the sensitive request that issues a token
+- Test an endpoint with concurrent requests to confirm vulnerable behaviour
+
+---
+
+#### What is a Race Condition?
+
+A **race condition** occurs when multiple requests access and modify the same resource at nearly the same time, before the application finishes updating its state.
+
+**Simple analogy:**  
+Two people try to claim the last cookie at the same moment. Both check “Is the cookie still available?” and both get “Yes” because the system hasn’t recorded the first claim yet. Result: both are told they successfully claimed the same cookie.
+
+**In the portal, the vulnerable sequence is:**
+1. Check whether the report already has a token
+2. Generate a new token
+3. Mark the report as processed
+
+If multiple requests pass step 1 before step 3 completes, more than one token can be created.
+
+---
+
+#### Key Concepts
+
+| Concept | Explanation |
+|---------|-------------|
+| **Sensitive request** | `POST /api/reports/12/issue-token` |
+| **Expected behaviour** | Only **one** investigation token per report |
+| **Actual behaviour** | Multiple tokens can be generated under concurrent requests |
+| **Root cause** | Timing / lack of proper concurrency control (not the AI classifier) |
+
+---
+
+#### Testing for the Vulnerability
+
+A simple Python script using concurrent requests can be used to trigger the race condition:
+
+```python
+import concurrent.futures
+import requests
+
+URL = "http://MACHINE_IP/api/reports/12/issue-token"
+
+def issue_token():
+    response = requests.post(URL)
+    return response.json()
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+    results = list(executor.map(lambda _: issue_token(), range(10)))
+
+for result in results:
+    print(result)
+```
+
+After running the script, refresh the portal and check the Token History table.
+
+---
+
+#### How to Fix It
+
+**Common mitigations:**  
+- Atomic operations – Treat the check + update as a single indivisible action
+- Database locking – Prevent concurrent processing of the same report
+- Transactions + uniqueness constraints
+- Idempotency controls – Ensure repeated requests for the same operation don’t create extra tokens
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| Vulnerability caused by concurrent access | Race Condition |
+| What makes the race condition possible | Timing |
+| How many tokens should one report generate | One |
+| HTTP method used to issue the token | POST |
+| Is the AI classifier the root cause? | Nay |
+| Flag | THM{one_token_too_many} |
+
+---
+
+#### Key Takeaway
+
+AI recommendations are useful, but the backend must enforce security rules consistently — even when multiple requests arrive at the same time.
+
+---
+
+**End of Day 12**
+
+</details>
 
 
 
