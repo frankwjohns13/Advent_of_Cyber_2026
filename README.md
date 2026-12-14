@@ -1098,6 +1098,146 @@ AI recommendations are useful, but the backend must enforce security rules consi
 </details>
 
 
+<details>
+<summary><strong>Day 13 - Neighbourhood Watch</strong></summary>
+
+### Day 13 - Neighbourhood Watch
+
+**Story**  
+Wareville loses power. McSkidy’s SOC stays online on backup power. She uses the town’s logs and SIEM to investigate what happened at the Grid Training Centre.
+
+---
+
+#### Learning Objectives
+- Explain what a Security Operations Centre (SOC) does
+- Describe how a SIEM collects logs and turns them into alerts
+- Recognise host vs network log sources
+- Understand the difference between event, log, alert, and incident
+- Identify source and destination in network records
+- Weigh alerts against context and decide when to escalate
+- Write a clear hand-off
+
+---
+
+#### Key Concepts
+
+| Term | Meaning |
+|------|---------|
+| **Event** | A single thing that happened (login, connection, file access, etc.) |
+| **Log** | A stored record of one or more events |
+| **Alert** | A signal raised when a detection rule matches activity worth checking |
+| **Incident** | A confirmed security problem that needs handling |
+
+**Important:** An alert is a *question*, not a verdict. Only investigation can turn an alert into a confirmed incident.
+
+---
+
+#### Log Sources
+
+| Type | Examples | What they tell us |
+|------|----------|-------------------|
+| **Host sources** | Laptops, workstations, servers | What happened *on* a device |
+| **Network sources** | Firewalls, proxies, DNS servers | What travelled *between* devices |
+
+---
+
+#### How a SIEM Works
+
+1. Devices send logs to a central platform (**log collection / ingestion**)
+2. The SIEM normalises and stores the logs
+3. Detection **rules** run across the data
+4. Matching activity raises an **alert** for an analyst to review
+
+---
+
+#### Source and Destination
+
+Every network connection has two ends:
+- **Source** → where the activity started
+- **Destination** → where it was going
+
+Example:
+
+```
+Source:       SCHOOL-LAPTOP-03
+Destination:  school.wareville.local\
+Action:       Allowed
+```
+
+
+---
+
+#### Working an Alert
+
+Good analysts always check **context** before reacting:
+- Does the activity match a known schedule or maintenance window?
+- Is the destination approved?
+- What happened immediately before and after?
+
+**Example from the room:**
+- Generator controller accessed at 08:05 → matched the daily maintenance schedule → closed as expected activity.
+
+---
+
+#### Investigating the Blackout
+
+Key timeline findings:
+| Time  | Activity                              | Assessment              |
+|-------|---------------------------------------|-------------------------|
+| 08:11 | Connection to approved update server  | Routine                 |
+| 08:12 | Test account sign-in                  | Context / lead          |
+| 08:13 | Connection to **10.10.24.19** (×3)    | Unapproved destination  |
+| 08:14 | Controller heartbeat stopped          | Suspicious sequence     |
+
+**Decision:** Escalate for investigation (not close, not declare a confirmed attack).
+
+---
+
+#### Writing a Good Hand-off
+
+Keep observations and conclusions separate:
+- **Observed:** What the evidence actually shows
+- **Concluded:** Only what the evidence supports
+
+A good hand-off includes:
+- Affected asset
+- Key observations
+- Recommended next action
+
+At this stage the grid activity is a **lead**, not a confirmed incident. The evidence does **not** support naming who caused it.
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| Device that started the normal connection | `school-laptop-03` |
+| Destination of that connection | `school.wareville.local` |
+| Platform that collects logs and applies rules | SIEM |
+| Logs from a device itself | Host |
+| What a SIEM applies to decide what needs attention | Rules |
+| Stored record of events | Log |
+| Generator access before a rule matches it | Event |
+| Document McSkidy checked for the 08:05 alert | Scheduled Maintenance |
+| Does an alert alone confirm an incident? | No |
+| Unapproved destination | `10.10.24.19` |
+| Result at 08:14 | controller heartbeat stopped |
+| Action McSkidy should choose | Escalate for Investigation |
+| What McSkidy calls the activity at this stage | Lead |
+| Does the evidence support naming who caused it? | No |
+| Flag | `THM{EV1DENCE_B4_CL41MS}` |
+
+---
+
+**Key Takeaway**  
+Always weigh alerts against context. Escalate strong leads, but do not over-claim what the evidence does not yet prove.
+
+---
+
+**End of Day 13**
+
+</details>
 
 
 
