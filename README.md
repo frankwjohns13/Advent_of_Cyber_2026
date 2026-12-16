@@ -1240,6 +1240,103 @@ Always weigh alerts against context. Escalate strong leads, but do not over-clai
 </details>
 
 
+<details>
+<summary><strong>Day 14 - The Pickpocket</strong></summary>
+
+### Day 14 - The Pickpocket
+
+**Story**  
+During the blackout, McSkidy recovers a small program the GET Bandits left behind. It had been quietly stealing saved passwords from web browsers across Wareville. The program is a type of malware called an **info stealer**.
+
+---
+
+#### Learning Objectives
+- Understand what malware is and common myths about it
+- Recognise the main types of malware
+- See how an info stealer steals browser-saved passwords
+- Learn the everyday habits that stop it (password manager, MFA, careful downloads)
+
+---
+
+#### What is Malware?
+
+**Malware** = **Mal**icious soft**ware**  
+A program designed to harm you, your computer, or your data — usually without you noticing.
+
+**Common myths (that are false):**
+- “I’d know if my computer was infected.”
+- “It only happens on dodgy websites.”
+- “Antivirus means I’m completely safe.”
+- “It only targets big companies.”
+
+---
+
+#### Main Types of Malware
+
+| Type | Description | Everyday analogy |
+|------|-------------|------------------|
+| **Virus** | Hides inside a file/program and spreads when run | A cold that spreads when shared |
+| **Worm** | Spreads by itself across a network | A weed that spreads on its own |
+| **Trojan** | Pretends to be something safe | A gift box with something nasty inside |
+| **Ransomware** | Locks files and demands payment | A burglar who changes your locks |
+| **Spyware / Info stealer** | Quietly watches and steals data | A pickpocket |
+| **Adware** | Shows ads and tracks behaviour | Never-ending junk mail |
+
+The program in this room is an **info stealer**.
+
+---
+
+#### How Info Stealers Work
+
+Info stealers usually arrive through:
+- “Free” / cracked software
+- Fake download sites
+- Malicious ads or search results
+- Email attachments and links
+
+**Why browser-saved passwords are easy targets:**  
+Browsers encrypt saved passwords, but the decryption key is stored on the same computer. Malware running as the user can simply request the key and decrypt everything in seconds.
+
+---
+
+#### Defences That Work
+
+1. **Use a Password Manager**  
+   Stores passwords in a properly locked vault protected by a master password. Much harder for a stealer to empty than the browser’s password store.
+
+2. **Enable MFA (Multi-Factor Authentication)**  
+   Requires a second factor (app code, phone prompt, hardware key) even if the password is stolen.
+
+3. **Be careful what you download**  
+   Only get software from official sources. Avoid cracked or “free” versions of paid software.
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| “Malware” is short for | Malicious Software |
+| Malware that pretends to be safe | Trojan |
+| Malware that quietly steals data | Spyware |
+| Better place to store passwords | Password Manager |
+| Second-step login habit | Multi-Factor Authentication (or MFA) |
+| Where the decryption key is kept | Computer |
+| Is cracked software safe? | Nay |
+| Flag hidden in the stolen logins | `THM{y0ur_br0ws3r_sp1lls_secr3ts}` |
+| What the tool stole from the password manager vault | Nothing |
+
+---
+
+**Key Takeaway**  
+Info stealers succeed mainly because people store passwords in the browser and download untrusted software. Using a password manager + MFA + careful downloading stops most of these attacks.
+
+---
+
+**End of Day 14**
+
+</details>
+
 
 
 
