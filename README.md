@@ -1434,8 +1434,118 @@ Packet captures are like CCTV for networks. With the right filters and Follow St
 </details>
 
 
+<details>
+<summary><strong>Day 16 - Footprints in the Snow</strong></summary>
 
+### Day 16 - Footprints in the Snow
 
+**Story**  
+The GET Bandits targeted a forgotten server on Wareville’s network using SSH. McSkidy’s team detected many failed login attempts before the system was compromised. Your job is to investigate the authentication logs, understand how the brute-force attack worked, and recover key details.
+
+---
+
+#### Learning Objectives
+- Understand what SSH is and how remote authentication works
+- Learn how attackers perform password brute-force attacks against SSH
+- Recognise brute-force activity in authentication logs
+- Understand basic defences against SSH password attacks
+
+---
+
+#### What is SSH?
+
+**SSH (Secure Shell)** allows secure remote access to a computer over a network.
+
+**Authentication methods:**
+| Method | Strength | Weakness |
+|--------|----------|----------|
+| **Password** | Simple to use | Vulnerable to guessing / brute-force |
+| **SSH Keys** | Strong cryptographic protection | Requires careful key management |
+
+**Basic connection commands:**
+```bash
+ssh username@server_ip
+ssh -i private_key.pem username@server_ip
+```
+
+---
+
+#### Brute-Force Attacks Against SSH
+
+A brute-force attack repeatedly tries many passwords until the correct one is found.
+
+**Attackers typically need:**
+- Target server IP
+- Username (or list of usernames)
+- Password list (wordlist)
+
+**Common tool: Hydra**
+```Bash
+hydra -l username -P passwords.txt ssh://server_ip
+```
+
+| Option | Meaning |
+| --- | --- |
+| -l | Username to test |
+| -P | Password list file |
+| ssh:// | Target service |
+
+Weak or common passwords make this attack effective.
+
+---
+
+#### Detecting Brute-Force in Logs
+
+On Linux systems, SSH authentication events are usually stored in:
+
+```Bash
+/var/log/auth.log
+```
+
+**Key log messages:**
+| Message | Meaning |
+| --- | --- |
+| Failed password | Incorrect password attempt |
+| invalid user | Username does not exist |
+| Accepted password | Successful login |
+
+**Suspicious patterns:**
+- Many failed attempts from the same IP
+- Repeated attempts against the same or multiple usernames
+- A successful login after a large number of failures
+
+**Useful commands:**
+
+``` Bash
+grep "Failed password" /var/log/auth.log
+grep "Accepted password" /var/log/auth.log
+```
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| UID after running id | 1002 |
+| Tool commonly used for brute-force | Hydra |
+| Was the server under a brute-force attack? | Yea |
+| Attacker IP address | 192.168.130.54 |
+| Targeted users (alphabetical) | it-admin, it-backup, it-support |
+| User account that actually exists | it-support |
+| Time the active user’s password was first cracked | 2026-07-28 10:27:29 |
+
+---
+
+#### Key Takeaway
+
+SSH itself is secure, but weak passwords make accounts easy targets for automated brute-force tools. Use strong unique passwords (or better, SSH keys) and monitor authentication logs for repeated failed attempts.
+
+---
+
+**End of Day 16**
+
+</details>
 
 
 
