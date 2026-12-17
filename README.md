@@ -1338,6 +1338,102 @@ Info stealers succeed mainly because people store passwords in the browser and d
 </details>
 
 
+<details>
+<summary><strong>Day 15 - Who Turned Out the Lights</strong></summary>
+
+### Day 15 - Who Turned Out the Lights
+
+**Story**  
+The GET Bandits cut the power to Wareville. Just before the blackout, McSkidy’s SOC saved a packet capture of the network traffic. She uses Wireshark to analyse the capture and find how the attackers switched off the lights and where they were operating from.
+
+---
+
+#### Learning Objectives
+- Explain what a packet and a packet capture are
+- Open a capture in Wireshark and read the packet list
+- Use display filters to focus on relevant traffic
+- Follow a stream to read a full conversation
+- Spot an attacker’s repeated signature
+
+---
+
+#### Core Networking Concepts
+
+| Term | Meaning |
+|------|---------|
+| **Packet** | A single “envelope” of data sent across a network |
+| **IP Address** | The “from” and “to” address on the packet |
+| **Protocol** | The language the computers are speaking (HTTP, DNS, TCP, etc.) |
+| **PCAP** | A saved recording of network traffic (Packet Capture) |
+
+**Common protocols:**
+- **HTTP** – Web pages and web-based control panels
+- **DNS** – Translates names into IP addresses
+- **TCP** – Reliable transport that carries HTTP and other traffic
+
+---
+
+#### Working with Wireshark
+
+Wireshark has three main panes:
+1. **Packet List** (top) – One row per packet
+2. **Packet Details** (bottom-left) – Detailed breakdown of the selected packet
+3. **Packet Bytes** (bottom-right) – Raw data (usually ignore this)
+
+**Useful columns in the Packet List:**
+| Column | What it shows |
+|--------|---------------|
+| Source | Who sent the packet |
+| Destination | Who the packet was sent to |
+| Protocol | What language is being used |
+| Info | Short summary of the packet |
+
+---
+
+#### Useful Techniques
+
+**Display Filters**
+- `http` → Show only web traffic
+- `http.request.uri == "/login"` → Show requests to a specific page
+
+**Follow Stream**
+Right-click a packet → **Follow > HTTP Stream**  
+Reassembles the full conversation (request + response) into readable text.
+
+**Authorization Header**
+Some logins send credentials in the `Authorization` header (often Base64 encoded).  
+Wireshark automatically decodes it and shows a **Credentials** line when you expand the header.
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| Single “envelope” of data | Packet |
+| “From” and “to” address | IP Address |
+| Saved recording of traffic | PCAP |
+| Filter for web traffic | `http` |
+| Column that shows where a packet was sent | Destination |
+| Word in the page title (training file) | Welcome |
+| Accepted staff login credentials | `townhall:gingerbread` |
+| Attacker’s User-Agent | `GET-Bandits/1.0` |
+| Page used to cut the power | `/admin/blackout` |
+| Credentials used on the Power Grid | `gridops:black0ut` |
+| Flag | `THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}` |
+
+---
+
+**Key Takeaway**  
+Packet captures are like CCTV for networks. With the right filters and Follow Stream, you can reconstruct exactly what an attacker did — including credentials they sent in clear text or easily decoded formats.
+
+---
+
+**End of Day 15**
+
+</details>
+
+
 
 
 
