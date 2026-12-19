@@ -1547,12 +1547,118 @@ SSH itself is secure, but weak passwords make accounts easy targets for automate
 
 </details>
 
+<details>
+<summary><strong>Day 17 - Unwrap the Evidence</strong></summary>
 
+### Day 17 - Unwrap the Evidence
 
+**Story**  
+McSkidy recovers a damaged file left behind by the GET Bandits at the power grid. The file won’t open. Your job is to repair it, extract its metadata, and uncover anything hidden inside it using digital forensics techniques.
 
+---
 
+#### Learning Objectives
+- Understand how a computer identifies a file (magic bytes)
+- Repair a corrupted file by restoring its signature
+- Read hidden metadata (EXIF) from a file
+- Discover and extract data secretly hidden inside a file
 
+---
 
+#### How Computers Identify Files
+
+A file’s extension (`.jpg`, `.pdf`, etc.) is just a label and can be changed.  
+What really identifies a file are the **magic bytes** (file signature) at the very beginning.
+
+| File Type     | Magic Bytes (Hex) | Readable Marker |
+|---------------|-------------------|-----------------|
+| JPEG image    | `FF D8 FF`        | JFIF / Exif     |
+| PNG image     | `89 50 4E 47`     | PNG             |
+| PDF document  | `25 50 44 46`     | %PDF            |
+| ZIP archive   | `50 4B 03 04`     | PK              |
+
+If the magic bytes are damaged or wiped, programs will refuse to open the file even if the rest of the data is intact.
+
+---
+
+#### Repairing a Corrupted File
+
+**Useful tools:**
+```bash
+file filename          # Identify the file type
+xxd filename | head    # View the first bytes in hex + readable text
+hexedit filename       # Edit individual bytes
+```
+
+**Process:**
+1. Run file — if it says “data”, the signature is damaged.
+2. Inspect the start of the file with xxd.
+3. Look for surviving magic bytes or a readable marker (e.g. JFIF, %PDF).
+4. Restore the correct full signature using hexedit.
+5. Confirm with file again.
+
+---
+
+#### Reading Metadata (EXIF)
+
+Photos often contain hidden information such as:
+- Date and time the photo was taken
+- Device used
+- GPS location
+
+**Tool:**
+```Bash
+exiftool filename
+exiftool -DateTimeOriginal -GPSPosition filename
+exiftool -c "%.6f" -GPSPosition filename   # Decimal coordinates
+```
+
+Remember: for West or South coordinates, add a minus sign before pasting into a map.
+
+---
+
+#### Finding Hidden Data
+
+Attackers can hide text or entire files inside other files.
+
+**Useful tools:**
+```Bash
+strings filename       # Extract readable text
+binwalk filename       # Scan for embedded files
+unzip filename         # Extract a hidden ZIP (if not encrypted)
+unzip -P password file # Extract a password-protected ZIP
+```
+
+`binwalk` is especially useful for detecting embedded archives (ZIP, etc.).
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| file report before repair | data |
+| True file type | jpeg |
+| Magic bytes restored | FF D8 FF |
+| Operation name | Operation-Blackout |
+| Original date/time of the photo | 2026:12:15 03:47:22 |
+| City from GPS coordinates | London |
+| Password found inside the file | bl4ck0ut |
+| Type of hidden file (binwalk) | zip |
+| GET Bandits’ control server IP | 10.10.13.37 |
+| What must be disabled to restore power | grid lockout |
+
+---
+
+#### Key Takeaway
+
+Files often contain more than what is visible. Magic bytes, metadata, and hidden embedded data can all provide critical evidence when properly examined.
+
+---
+
+**End of Day 17**
+
+</details>
 
 
 
