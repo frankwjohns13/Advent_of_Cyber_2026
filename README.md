@@ -1760,6 +1760,120 @@ Attackers don’t always need custom malware. By abusing trusted Windows tools a
 </details>
 
 
+<details>
+<summary><strong>Day 19 - Battle Plan</strong></summary>
+
+### Day 19 - Battle Plan
+
+**Story**  
+Echo presents McSkidy with a signed assessment brief proving that the GET Bandits’ actions against the training systems were authorised. Techo, however, went outside the agreed scope and attacked production systems. The room focuses on proper penetration testing methodology: scope, evidence-driven attack paths, safe proof of impact, and honest reporting.
+
+---
+
+#### Learning Objectives
+- Identify the goal, scope, and stop condition in an assessment brief
+- Build an attack path from evidence instead of guesses
+- Use the smallest reversible action needed to prove risk, then restore and stop
+
+---
+
+#### Key Parts of an Assessment Brief
+
+| Element | Purpose |
+|---------|---------|
+| **Goal** | What the owner wants tested |
+| **Scope** | Which systems and actions are allowed / forbidden |
+| **Stop Condition** | When the tester must stop, even if they could continue |
+
+**In this room:**
+- **In scope:** GRID-TRAIN-01, training portal, test-grid-operator account, TBFC-LAPTOP-07, listener 10.10.24.19
+- **Out of scope:** WAREVILLE-GRID-PROD, resident data, hospital/bank/school production systems
+- **Permitted impact:** Pause simulated heartbeat for ≤ 60 seconds, then restore
+
+---
+
+#### The Tester’s Method (6 Steps)
+
+1. **Confirm permission** – Verify authorisation, scope, and forbidden actions
+2. **Define the goal** – Turn the brief into one precise question
+3. **Gather information** (Reconnaissance) – Review supplied materials and evidence
+4. **Build and test a path** – Choose the smallest safe action that answers the current question
+5. **Prove impact safely** – Use the least harmful, reversible action allowed by the brief
+6. **Restore, stop and report** – Return systems to normal, stop once proof exists, report findings
+
+Steps 3 and 4 often repeat as new evidence appears.
+
+---
+
+#### Building an Attack Path
+
+The path is constructed from evidence, not assumptions:
+
+TBFC-LAPTOP-07
+→ approved test-grid-operator account
+→ GRID-TRAIN-01
+→ approved listener 10.10.24.19
+
+Each step is justified by previous evidence and stays inside scope.
+
+---
+
+#### Proving Impact Safely
+
+A good proof of impact should be:
+- **Reversible** – The tester can restore the original state
+- **Proportionate** – No larger or longer than necessary
+
+In this case: pause the simulated heartbeat briefly, record the interruption, then restore it.
+
+---
+
+#### Structure of a Security Finding
+
+A clear finding usually contains five parts:
+
+| Part | Purpose |
+|------|---------|
+| **Finding** | The weakness or behaviour demonstrated |
+| **Evidence** | What was directly observed |
+| **Impact** | What could happen if the weakness is misused |
+| **Recommendation** | Practical action to reduce the risk |
+| **Limitation** | What the assessment did **not** test or prove |
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| System in scope | GRID-TRAIN-01 |
+| Two-word term for when to stop | Stop Condition |
+| Is testing WAREVILLE-GRID-PROD permitted? | No |
+| Step that turns the brief into one precise question | Define the goal |
+| What should decide the next question | Evidence |
+| Which step is reconnaissance | Step 3 Gather Information |
+| Gathering information before active testing | Reconnaissance |
+| Approved account that reaches the controller | test-grid-operator |
+| Destination of the three test signals | 10.10.24.19 |
+| What was paused to prove the risk | Heartbeat |
+| What must be done after recording the interruption | Restore the heartbeat |
+| Rule that tells you when to stop | Stop Condition |
+| Part of a finding that records what was observed | Evidence |
+| Part that records what was not tested | Limitation |
+| Scope label for Techo’s production-grid card | Out of Scope |
+| Flag | `THM{SC0PE_1S_THE_L1NE}` |
+
+---
+
+**Key Takeaway**  
+Technical skill alone does not make testing legal or professional. Written permission, clear scope, evidence-driven decisions, reversible proof of impact, and honest limitations are what separate a proper security assessment from an attack.
+
+---
+
+**End of Day 19**
+
+</details>
+
 
 
 
