@@ -1875,6 +1875,129 @@ Technical skill alone does not make testing legal or professional. Written permi
 </details>
 
 
+<details>
+<summary><strong>Day 20 - Casing the Joint</strong></summary>
+
+### Day 20 - Casing the Joint
+
+**Story**  
+Techo has seized the power grid control server. McSkidy and Echo begin their offensive by performing reconnaissance (casing the joint) to find the hidden control channel the Bandits are using.
+
+---
+
+#### Learning Objectives
+- Run a basic TCP port scan with nmap and interpret results
+- Scan all 65535 TCP ports with `-p-`
+- Detect service names and versions with `-sV`
+- Grab a raw service banner with netcat (`nc`)
+- Run a UDP scan with `nmap -sU`
+- Perform a port knock sequence to open a gated TCP port
+
+---
+
+#### Port Scanning Basics
+
+**Nmap** is the standard tool for discovering open ports and services.
+
+| Command | Purpose |
+|---------|---------|
+| `nmap TARGET` | Default scan (top 1000 TCP ports) |
+| `nmap -p- TARGET` | Scan **all** 65535 TCP ports |
+| `nmap -sV -p PORT TARGET` | Service and version detection on a specific port |
+| `sudo nmap -sU -p PORT TARGET` | UDP scan (needs root privileges) |
+
+**Useful extra flags:**
+- `-Pn` → Skip host discovery
+- `-n` → Skip DNS resolution (makes scans faster)
+
+---
+
+#### Key Findings from the Lab
+
+**Initial TCP scan (top 1000 ports):**
+- 4 open ports: **22, 80, 3000, 8080**
+
+**Full port scan (`-p-`):**
+- Port **1225** appears as **filtered** (gated behind a firewall / port knocking)
+
+**Service on port 8080:**
+```bash
+nmap -sV -p 8080 MACHINE_IP
+```
+
+→ Reports GridManager/1.6.1
+
+**Banner grabbing port 3000:**
+```Bash
+nc MACHINE_IP 3000
+```
+
+→ Reveals the Techo-Relay banner and a flag
+
+**UDP service (from web page source):**
+- Port 40311/udp is the Grid Relay Beacon
+```Bash
+sudo nmap -sUVC -p 40311 MACHINE_IP
+```
+→ Broadcasts the port-knock sequence: 24, 12, 2026
+
+---
+
+#### Port Knocking
+
+Port knocking is a technique where a specific sequence of connection attempts to closed ports temporarily opens another port.
+
+**Sequence discovered:** 24 → 12 → 2026
+
+**How to knock:**
+```Bash
+nmap -Pn -n -p 24 MACHINE_IP && nmap -Pn -n -p 12 MACHINE_IP && nmap -Pn -n -p 2026 MACHINE_IP
+```
+
+After a successful knock, port 1225/tcp opens.
+
+**Connect to the control channel:**
+```Bash
+nc MACHINE_IP 1225
+```
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| How many TCP ports open on the initial nmap scan? | 4 |
+| Version string on port 8080 | 1.6.1 |
+| Flag from Techo-relay on port 3000 | THM{b4nd1t_c0mms_l3ak3d} |
+| Port-knock sequence from UDP 40311 | 24,12,2026 |
+| TCP port that opens after successful knock | 1225 |
+| Final flag from the uncovered service | THM{f0und_th3_w4y_1n} |
+
+---
+
+#### Key Takeaway
+
+Effective reconnaissance starts broad (default scan), then goes deeper (full port scan, version detection, banner grabbing, and UDP). Hidden services are often protected by techniques like port knocking — finding the sequence is part of the recon process.
+
+---
+
+**End of Day 20**
+
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
