@@ -1987,6 +1987,125 @@ Effective reconnaissance starts broad (default scan), then goes deeper (full por
 </details>
 
 
+<details>
+<summary><strong>Day 21 - Top of the Stairs</strong></summary>
+
+### Day 21 - Top of the Stairs
+
+**Story**  
+McSkidy and Echo have a low-privilege foothold on Techo’s relay box (`bandit-hunter`). They must escalate to root to regain control of the grid and stay ahead of Techo.
+
+---
+
+#### Learning Objectives
+- Understand what privilege escalation is
+- Learn how trusted privileged Linux components can become a route to root
+- Enumerate a machine to find and confirm a weakness
+- Escalate from a normal user to root, verify it, and understand the defence
+
+---
+
+#### Privilege Escalation Basics
+
+**Privilege Escalation** is moving from a lower-permission account to a higher-permission one by abusing a flaw or misconfiguration.
+
+| Type | Description |
+|------|-------------|
+| **Vertical** | Moving upward (e.g. normal user → root) |
+| **Horizontal** | Moving sideways to another account at the same privilege level |
+
+**Root** is the all-powerful Linux account (UID 0). It can read, write, or execute anything on the system.
+
+---
+
+#### The SUID Mechanism
+
+Normally a program runs with the privileges of the user who launched it.  
+When the **SUID** bit is set, the program runs with the privileges of the **file’s owner** instead.
+
+Example:
+```bash
+ls -l /usr/bin/passwd
+-rwsr-xr-x 1 root root ...
+```
+
+The lowercase `s` indicates the SUID bit is set and the file is executable.
+
+---
+
+#### Real-World Examples
+
+| Vulnerability | Component Abused | Year |
+| --- | --- | --- |
+| PwnKit (CVE-2021-4034) | pkexec (polkit) | 2022 |
+| Baron Samedit (CVE-2021-3156) | sudo | 2021 |
+| CVE-2025-32463 | sudo (--chroot) | 2025 |
+
+Pattern: Attackers often abuse trusted, privileged tools rather than exotic kernel exploits.
+
+---
+
+#### Enumeration Before Exploitation
+
+Key commands used on the target:
+```Bash
+id                     # Who am I?
+sudo --version         # Check sudo version
+sudo -l                # What can I run with sudo?
+```
+
+**Findings in this room:**
+- User: bandit-hunter (UID 1001) — not in sudoers
+- Sudo version: 1.9.15p5 (vulnerable to CVE-2025-32463)
+- Vulnerable range: 1.9.14 – 1.9.17
+- Fixed in: 1.9.17p1
+
+---
+
+#### CVE-2025-32463 Explained
+
+The vulnerability abuses the `--chroot` / `-R` option.
+
+**Root cause:**  
+sudo resolves paths inside a user-controlled chroot before checking the sudoers policy.
+
+**Exploit approach:**
+1. Create a fake root directory
+2. Plant a malicious nsswitch.conf inside it
+3. Point lookups to an attacker-controlled shared library
+4. Trigger with sudo -R ...
+5. The library’s constructor runs as root and spawns a root shell
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| All-powerful Linux account (UID 0) | root |
+| Command abused by Baron Samedit | sudo |
+| SUID makes a program run as the file’s ___ | owner |
+| Moving straight up in privileges | vertical |
+| Sudo version on the box | 1.9.15p5 |
+| Option abused by CVE-2025-32463 | --chroot |
+| Malicious config file used in the exploit | nsswitch.conf |
+| Fixed sudo version | 1.9.17p1 |
+| Flag | THM{Priv_escing_to_the_grid} |
+
+---
+
+#### Key Takeaway
+
+Always enumerate first. Confirm the exact version and behaviour of privileged components before attempting exploitation. Privilege escalation often comes from trusted tools with logic flaws rather than exotic exploits. Patching and least privilege are the primary defences.
+
+---
+
+**End of Day 21**
+
+</details>
+
+
+
 
 
 
