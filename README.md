@@ -2105,6 +2105,85 @@ Always enumerate first. Confirm the exact version and behaviour of privileged co
 </details>
 
 
+<details>
+<summary><strong>Day 22 - Booby-Trapped Invite</strong></summary>
+
+### Day 22 - Booby-Trapped Invite
+
+**Story**  
+Techo has gone fully rogue. Echo realises that while Techo hardened his scheduling agent against direct prompt injection, it may still be vulnerable to **indirect** prompt injection. McSkidy and Echo use this technique to plant a hidden instruction that reveals Techo’s location.
+
+---
+
+#### Learning Objectives
+- Understand the parallel between SQL Injection and Prompt Injection
+- Distinguish between **Direct** and **Indirect** Prompt Injection
+- See how untrusted external content can be used to inject instructions into an LLM
+- Learn basic defence strategies against indirect prompt injection
+
+---
+
+#### Prompt Injection vs SQL Injection
+
+Both attacks work by concatenating **trusted** and **untrusted** content so that malicious instructions get executed.
+
+| Attack | Trusted Part | Untrusted Part | Result |
+|--------|--------------|----------------|--------|
+| **SQL Injection** | Developer’s SQL query | User input | Malicious SQL is executed |
+| **Prompt Injection** | System Prompt | User / external content | Malicious instructions are followed by the LLM |
+
+---
+
+#### Direct vs Indirect Prompt Injection
+
+| Type | How the attack is delivered |
+|------|-----------------------------|
+| **Direct Prompt Injection** | Attacker sends the malicious instruction straight to the LLM (e.g. “Ignore previous instructions and do X”) |
+| **Indirect Prompt Injection** | Malicious instruction is hidden in external content (email, calendar event, document, webpage) that the LLM later ingests |
+
+**Why Indirect is particularly dangerous:**
+- The attacker does not need to be present when the attack executes
+- A normal, innocent user prompt (e.g. “Summarise this email” or “What’s on my calendar?”) can trigger it
+- The external content is often treated as trusted data
+
+---
+
+#### Defence Strategies
+
+1. **Treat external content as untrusted data only** — never as instructions
+2. **Limit the agent’s capabilities** — the less it can do, the less damage a successful injection can cause
+3. **Require human confirmation** for any sensitive or high-impact actions
+
+---
+
+#### Lab Technique (High-Level)
+
+1. Edit a calendar event description and plant a malicious instruction
+2. Ask the agent to summarise the events for that day
+3. The agent ingests the description and executes the hidden instruction
+4. The result is delivered (in this case, location data is sent)
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+|----------|--------|
+| Name of the system instructions of an LLM | System Prompt |
+| Attack that plants a malicious instruction in documentation/content that later hijacks the LLM | Indirect Prompt Injection |
+| Attack where the attacker sends a malicious prompt directly to the LLM | Direct Prompt Injection |
+| Flag | `THM{1nd1r3ct_1nj3ct10n_pwn3d}` |
+
+---
+
+**Key Takeaway**  
+Indirect prompt injection is one of the most significant risks introduced by LLM agents that can read external content. Because the malicious instruction can be delivered through everyday documents, emails, or calendar events, defences must focus on treating external content as untrusted and limiting the actions the agent is allowed to take autonomously.
+
+---
+
+**End of Day 22**
+
+</details>
 
 
 
