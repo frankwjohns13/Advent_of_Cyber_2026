@@ -2284,36 +2284,57 @@ IAM privilege escalation often follows a chain: limited user → assume role →
 </details>
 
 
+<details>
+<summary><strong>Day 24 - Merry Christmas, Ya Filthy Animal</strong></summary>
 
+### Day 24 - Merry Christmas, Ya Filthy Animal
 
+**Story**  
+This is the final showdown. With full access to the power grid restored, McSkidy and Echo confront Techo at the Power Plant. Techo has four escape routes, and each one must be locked down. Completing all four levels stops Techo and finishes Advent of Cyber 2026.
 
+---
 
+#### Overview
 
+Day 24 is a review game that tests knowledge from the entire event:
 
+| Level | Content Covered |
+|-------|-----------------|
+| **Level 1** | Week 1 material |
+| **Level 2** | Week 2 material |
+| **Level 3** | Week 3 material |
+| **Level 4** | Week 4 material |
 
+---
 
+#### How the Game Works
 
+- Aim and fire a ball into a field of pegs
+- Clear all pegs to lock down an escape route and advance
+- Every second shot is a multiple-choice question (A / B / C)
+- Correct answers clear surrounding pegs faster
+- Wrong answers show the correct choice so you can learn
+- Running out of balls? Answer a bonus question to get another one
+- There is no game over — keep going until all four routes are locked
 
+---
 
+#### Final Flag
 
+Once all four escape routes are secured and Techo is stopped:
 
+**`THM{A0C_2026_C0mpl3t3}`**
 
+---
 
+**Congratulations!**  
+You’ve completed **Advent of Cyber 2026**.
 
+---
 
+**End of Day 24**
 
-
-
-
-
-
-
-
-
-
-
-
-
+</details>
 
 </details> <!-- End of Main Line -->
 
