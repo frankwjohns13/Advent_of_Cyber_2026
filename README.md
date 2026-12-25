@@ -2186,6 +2186,103 @@ Indirect prompt injection is one of the most significant risks introduced by LLM
 </details>
 
 
+<details>
+<summary><strong>Day 23 - IAM Home Alone</strong></summary>
+
+### Day 23 - IAM Home Alone
+
+**Story**  
+McSkidy and Echo locate Techo at the Power Plant, but the systems are locked behind a cloud (AWS) account. McSkidy still has access to an old temporary account. They use it to escalate privileges through IAM roles, read sensitive files from S3, and finally unlock the Power Plant controls via a Lambda function.
+
+---
+
+#### Learning Objectives
+- Enumerate IAM users, policies, and roles
+- Understand and perform IAM role assumption (“Switch Role”)
+- Read objects from an S3 bucket
+- Use the Lambda console Test feature to invoke a function
+
+---
+
+#### Key AWS Concepts
+
+| Concept | Explanation |
+|---------|-------------|
+| **IAM User** | An identity a person can sign in as. Can have permissions attached directly or via groups. |
+| **IAM Role** | An identity with permissions but **no** permanent credentials. You temporarily “become” it via `sts:AssumeRole`. |
+| **Trust Policy** | Defines *who* is allowed to assume a role. |
+| **S3 Bucket** | Object storage. Files inside are called objects. |
+| **Lambda** | Serverless function that runs code on demand. Can be tested/invoked from the console. |
+
+---
+
+#### Attack / Escalation Path
+
+1. **Start as Temp User**
+   - Limited permissions
+   - Has `sts:AssumeRole` permission for a specific role
+
+2. **Assume PowerPlantAuditRole**
+   - Grants read access to a specific S3 bucket (`wareville-powerplant-vault-...`)
+
+3. **Read S3 Objects**
+   - Recovered files include:
+     - `password.txt` → Access code: `TechoWasHere99`
+     - `ops-access.txt` → Reveals the next role: **PowerPlantOpsRole**
+
+4. **Assume PowerPlantOpsRole**
+   - Grants permission to list and **invoke** Lambda functions
+
+5. **Invoke PowerPlantUnlock Lambda**
+   - Pass the recovered password in the test event
+   - Successfully unlocks all Power Plant systems and returns the flag
+
+---
+
+#### Useful Commands (CloudShell / CLI)
+
+```bash
+# Who am I?
+aws sts get-caller-identity
+
+# List users
+aws iam list-users
+
+# Assume a role
+aws sts assume-role --role-arn arn:aws:iam::ACCOUNT_ID:role/ROLE_NAME --role-session-name session
+
+# List & read S3 objects
+aws s3 ls s3://BUCKET_NAME/
+aws s3 cp s3://BUCKET_NAME/file.txt -
+
+# Invoke Lambda
+aws lambda invoke --function-name PowerPlantUnlock --payload '{"password":"TechoWasHere99"}' --cli-binary-format raw-in-base64-out response.json
+```
+
+---
+
+#### Lab Answers
+
+| Question | Answer |
+| --- | --- |
+| Total IAM users in the account | 6 |
+| First role found | PowerPlantAuditRole |
+| Access code found in the vault | TechoWasHere99 |
+| Second role (found in vault file) | PowerPlantOpsRole |
+| Flag after unlocking the Power Plant | THM{th3_f1n4l_sh0wd0wn} |
+
+---
+
+#### Key Takeaway
+
+IAM privilege escalation often follows a chain: limited user → assume role → read sensitive data → assume higher-privileged role → perform privileged actions (e.g. invoke Lambda). Always follow the principle of least privilege and carefully review trust policies and attached permissions.
+
+---
+
+**End of Day 23**
+
+</details>
+
 
 
 
